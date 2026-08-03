@@ -1,0 +1,198 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --primary-color: #E23744;
+  --primary-hover: #D12937;
+  --secondary-color: #FF6B35;
+  --bg-color: #FFF8F5;
+  --card-bg: #FFFFFF;
+  --text-main: #1C1C1C;
+  --text-muted: #696969;
+  --shadow-soft: 0 10px 30px rgba(226, 55, 68, 0.06);
+  --shadow-hover: 0 15px 35px rgba(226, 55, 68, 0.12);
+  --border-radius-card: 20px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-main);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom Smooth Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FFF0EB;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #FFB4A2;
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary-color);
+}
+
+/* Keyframe Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulseGlow {
+  0% {
+    box-shadow: 0 0 0 0 rgba(226, 55, 68, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(226, 55, 68, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(226, 55, 68, 0);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Food Card Zoom Animation */
+.food-card {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  border-radius: 20px !important;
+  overflow: hidden;
+}
+
+.food-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: var(--shadow-hover) !important;
+}
+
+.food-card-img-wrapper {
+  overflow: hidden;
+  position: relative;
+}
+
+.food-card-img {
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.food-card:hover .food-card-img {
+  transform: scale(1.08);
+}
+
+/* Sidebar Item Hover */
+.sidebar-item {
+  transition: all 0.25s ease-in-out;
+  border-radius: 14px !important;
+}
+
+.sidebar-item:hover {
+  background-color: #FFF0EB !important;
+  transform: translateX(4px);
+}
+
+.sidebar-item.active {
+  background: linear-gradient(135deg, #FF6B35 0%, #E23744 100%) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 6px 20px rgba(226, 55, 68, 0.3);
+}
+
+.sidebar-item.active .MuiListItemIcon-root {
+  color: #FFFFFF !important;
+}
+
+/* Alternating Table Row */
+.table-row-even {
+  background-color: #FFFFFF;
+}
+
+.table-row-odd {
+  background-color: #FFFAF7;
+}
+
+.table-row-hover:hover {
+  background-color: #FFF0EB !important;
+  transition: background-color 0.2s ease;
+}
+
+/* Printable Receipt Styles (80mm Thermal, A5, A4) */
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+  
+  body * {
+    visibility: hidden !important;
+  }
+  
+  .printable-receipt-area, .printable-receipt-area * {
+    visibility: visible !important;
+  }
+  
+  .printable-receipt-area {
+    position: fixed !important;
+    left: 50% !important;
+    top: 20px !important;
+    transform: translateX(-50%) !important;
+    width: 80mm !important;
+    padding: 10px !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border: 2px dashed #333333 !important;
+    border-radius: 8px !important;
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
